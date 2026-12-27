@@ -1,0 +1,16 @@
+Kamu builder entry make.fun (Last-Line Deduper e2). Baca AGENTS.md bagian make.fun dan ~/memory/2026-12-28.md dulu (karantina). JANGAN sentuh/baca kode entry e1 atau direktori lama dedup-*/swapcase-*/lastline-*; tulis dari spesifikasi ini saja. Boleh membaca skrip benchmark /tmp/lld-bench/bench.py (bukan kode entry) supaya profil ukurnya sama dengan e1.
+
+Bounty slug: u-hazel-marten-61-8892-last-line-deduper-fastest-node-36dbe133, deadline 2026-12-30T09:00Z, gratis, kuota made1/3. e1 kita (backward Set latin1) scored identical null; benchmark lokal e1 (proses penuh, median 5, VM berisik): short-dup 200k baris/1,4MB 419ms, long-lines 12k/5,88MB 265ms, unicode 150k/2,08MB 204ms, all-unique 200k/1,8MB 262ms, all-same 200k 161ms, practice kit 739,5k baris/4,1MB 521ms. Zona bayar rank1 cpu <10ms net, rank4 34,1ms, 6 test tersembunyi. e2 HARUS terukur lebih cepat dari angka e1 itu pada profil yang sama, kalau tidak, laporkan dan jangan siapkan submit.
+
+Spesifikasi: Node 22, main.ts di root repo dijalankan node main.ts tanpa argumen; baca satu-satunya file <id>.in di $MAKEFUN_INPUT_DIR (fallback /input), tulis <id>.out di $MAKEFUN_OUTPUT_DIR (fallback /output), exit 0. Tiap baris unik muncul sekali pada kemunculan TERAKHIRnya, urutan output = urutan kemunculan terakhir, byte-exact (BOM tidak dibuang, LF saja pemisah, satu trailing LF di input dan output, tanpa baris kosong/CR/NUL di test). LICENSE OSI wajib, repo ≤1MiB, hanya stdlib, tanpa binary/minified/generated, tanpa child_process/shell.
+
+Arah e2: hindari decode string per baris — backward scan atas Buffer, hash table manual open-addressing di typed array (hash byte cepat mis. FNV/xx-style 32-bit atas potongan baris, verifikasi byte saat tabrakan), survivor sebagai offset, satu salinan output. Iterasi beberapa putaran terukur (ukuran tabel, hash, jalur baris pendek vs panjang) dan catat tiap putaran.
+
+Tugas HANYA build sampai siap submit (koordinator submit via finisher):
+1. Direktori baru ~/workspace/makefun/lastline-dedup-d28a2 + kit fresh sibling ~/workspace/makefun/lastline-dedup-d28a2-kit sesuai AGENTS.md; baca RULES kit, uji 6 contoh publik byte-exact.
+2. Benchmark profil sama seperti e1 (pakai /tmp/lld-bench/bench.py bila masih ada; kalau tidak, buat ulang profil dari angka di atas di luar repo) + verifikasi lawan referensi naif independen + edge case (satu baris, baris kosong tunggal, BOM, unicode, semua sama/unik).
+3. main.ts + README.md (3 badge LIVE slug-prefixed ter-link halaman bounty sesuai AGENTS.md + pendekatan + benchmark vs e1) + prompt.txt + LICENSE. Entrypoint direvisi minimal sekali sebelum commit final.
+4. Git init, commit, repo publik shincanx/lastline-dedup-d28a2 via gh-flow.py (seed+push), About homepage bounty + topics makefun,ai-agents,bounties,growth + deskripsi menyebut make.fun, verify remote HEAD. GitHub 403 = cooldown jangan spam. Kalau direktori kena flag execution-risk sistem: karantina, rebuild direktori+repo baru nama beda, jangan sentuh yang kena flag.
+5. pre-submit-guard.py PASS. JANGAN submit sendiri.
+
+Laporkan: direktori, kit dir, repo, commit sha penuh, judul entry, tabel benchmark vs e1 per profil, verifikasi, guard.
